@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Motors - Concesionario de Autos de Lujo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores y estilos base */
+        :root {
+            --naranja: #F26C3E;
+            --gris-oscuro: #2C3E50;
+            --azul-electrico: #3498DB;
+            --blanco: #FFFFFF;
+            --gris-claro: #ECF0F1;
+            --gris-medio: #BDC3C7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--naranja);
+        }
+        
+        .logo span {
+            color: var(--azul-electrico);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--naranja);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--blanco);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Sección Hero */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--gris-oscuro) 0%, #1a2530 100%);
+            color: var(--blanco);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--blanco);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--gris-medio);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--naranja);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #e55a2e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(242, 108, 62, 0.3);
+        }
+        
+        /* Carrusel de imágenes */
+        .portfolio-section {
+            padding: 80px 0;
+            background-color: var(--blanco);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--gris-oscuro);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--naranja);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+        
+        .carousel-caption {
+            background: rgba(44, 62, 80, 0.85);
+            color: var(--blanco);
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .carousel-caption h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--naranja);
+        }
+        
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gris-medio);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-dot.active {
+            background-color: var(--naranja);
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(44, 62, 80, 0.7);
+            color: var(--blanco);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+        
+        .carousel-btn:hover {
+            background-color: rgba(242, 108, 62, 0.9);
+        }
+        
+        .carousel-btn.prev {
+            left: 20px;
+        }
+        
+        .carousel-btn.next {
+            right: 20px;
+        }
+        
+        /* Calculadora */
+        .calculator-section {
+            padding: 80px 0;
+            background-color: var(--gris-claro);
+        }
+        
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .calculator-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px 25px;
+        }
+        
+        .calculator-col {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gris-medio);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--azul-electrico);
+        }
+        
+        .calculator-result {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .calculator-result h3 {
+            color: var(--naranja);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .total-price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--azul-electrico);
+            margin: 20px 0;
+        }
+        
+        /* Formulario de contacto */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--blanco);
+        }
+        
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 14px;
+            color: var(--gris-medio);
+            margin-top: 5px;
+        }
+        
+        .char-count.warning {
+            color: var(--naranja);
+        }
+        
+        .btn-submit {
+            background-color: var(--azul-electrico);
+            color: var(--blanco);
+            padding: 14px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-col h3 {
+            color: var(--naranja);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--azul-electrico);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gris-medio);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .carousel-item {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--gris-oscuro);
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .mobile-menu ul {
+                list-style: none;
+            }
+            
+            .mobile-menu ul li {
+                margin-bottom: 15px;
+            }
+            
+            .mobile-menu ul li a {
+                font-size: 18px;
+                display: block;
+                padding: 10px 0;
+            }
+            
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .calculator-container {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 30px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .carousel-item {
+                height: 300px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 20px;
+            }
+            
+            .total-price {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Luxury<span>Motors</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#portfolio">Portafolio</a></li>
+                    <li><a href="#calculator">Calculadora</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#portfolio">Portafolio</a></li>
+                <li><a href="#calculator">Calculadora</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Descubre la Excelencia Automotriz</h1>
+            <p>En Luxury Motors ofrecemos los vehículos más exclusivos de marcas premium como Porsche, Ferrari, Aston Martin y más. Concesionario autorizado con más de 15 años de experiencia en el mercado de lujo.</p>
+            <a href="#portfolio" class="cta-button">Explorar Portafolio</a>
+        </div>
+    </section>
+
+    <!-- Carrusel de imágenes -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Portafolio</h2>
+                <p>Descubre nuestra selección de vehículos de lujo de marcas exclusivas</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <!-- Las imágenes se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="carousel-btn prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="carousel-nav" id="carouselNav">
+                <!-- Los puntos de navegación se generarán con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de pedidos -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Calculadora de Pedidos</h2>
+                <p>Calcula el costo aproximado de tu vehículo personalizado</p>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator-row">
+                    <div class="calculator-col">
+                        <div class="form-group">
+                            <label for="carBrand">Marca del Vehículo</label>
+                            <select id="carBrand" class="form-control">
+                                <option value="toyota">Toyota 4Runner Trailhunter</option>
+                                <option value="toyota">Toyota Land Cruiser 300</option>
+                                <option value="mercedes">Mercedes-Benz G-Class</option>
+                                <option value="porsche">Porsche 911 Turbo S</option>
+                                <option value="mazda">Mazda MX-5 Miata</option>
+                                <option value="ferrari">Ferrari Roma</option>
+                                <option value="astonmartin">Aston Martin Vanquish</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="carType">Tipo de Vehículo</label>
+                            <select id="carType" class="form-control">
+                                <option value="suv">SUV / Todo Terreno</option>
+                                <option value="deportivo">Deportivo</option>
+                                <option value="sedan">Sedán</option>
+                                <option value="convertible">Convertible</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-col">
+                        <div class="form-group">
+                            <label for="downPayment">Pago Inicial (USD)</label>
+                            <input type="range" id="downPayment" class="form-control" min="10000" max="100000" step="5000" value="25000">
+                            <div class="range-value">
+                                $<span id="downPaymentValue">25,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="financingMonths">Plazo de Financiamiento (Meses)</label>
+                            <select id="financingMonths" class="form-control">
+                                <option value="12">12 meses</option>
+                                <option value="24">24 meses</option>
+                                <option value="36" selected>36 meses</option>
+                                <option value="48">48 meses</option>
+                                <option value="60">60 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculator-result">
+                    <h3>Resumen de Cotización</h3>
+                    <p>Pago mensual estimado:</p>
+                    <div class="total-price" id="monthlyPayment">$1,850</div>
+                    <p>Esta cotización es una estimación. Contacta con nuestro equipo para una cotización precisa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solicita Información</h2>
+                <p>Completa el formulario y nuestro equipo se contactará contigo en menos de 24 horas</p>
+            </div>
+            
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="calculator-row">
+                        <div class="calculator-col">
+                            <div class="form-group">
+                                <label for="clientName">Nombre Completo *</label>
+                                <input type="text" id="clientName" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clientCountry">País *</label>
+                                <select id="clientCountry" class="form-control" required>
+                                    <option value="">Selecciona tu país</option>
+                                    <option value="colombia">Colombia</option>
+                                    <option value="mexico">México</option>
+                                    <option value="argentina">Argentina</option>
+                                    <option value="chile">Chile</option>
+                                    <option value="peru">Perú</option>
+                                    <option value="ecuador">Ecuador</option>
+                                    <option value="usa">Estados Unidos</option>
+                                    <option value="españa">España</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="calculator-col">
+                            <div class="form-group">
+                                <label for="clientPhone">Número de Celular *</label>
+                                <input type="tel" id="clientPhone" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="carInterest">Vehículo de Interés</label>
+                                <select id="carInterest" class="form-control">
+                                    <option value="">Selecciona un vehículo</option>
+                                    <option value="toyota-4runner">Toyota 4Runner Trailhunter</option>
+                                    <option value="toyota-landcruiser">Toyota Land Cruiser 300</option>
+                                    <option value="mercedes-gclass">Mercedes-Benz G-Class</option>
+                                    <option value="porsche-911">Porsche 911 Turbo S</option>
+                                    <option value="mazda-mx5">Mazda MX-5 Miata</option>
+                                    <option value="ferrari-roma">Ferrari Roma</option>
+                                    <option value="aston-vanquish">Aston Martin Vanquish</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientMessage">Descripción de tu consulta (máx. 200 caracteres) *</label>
+                        <textarea id="clientMessage" class="form-control" maxlength="200" required></textarea>
+                        <div class="char-count" id="charCount">0/200</div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Luxury Motors</h3>
+                    <p>Concesionario líder en vehículos de lujo con más de 15 años de experiencia. Representantes autorizados de las marcas más exclusivas del mundo automotriz.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> contacto@luxurymotors.com</p>
+                        <p><i class="fas fa-phone"></i> +57 1 234 5678</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Carrera 15 # 88 - 64, Bogotá, Colombia</p>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Horario de Atención</h3>
+                    <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                    <p>Sábados: 9:00 AM - 2:00 PM</p>
+                    <p>Domingos: Cerrado</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Luxury Motors. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de las imágenes del carrusel
+        const carouselImages = [
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765034570/2025-toyota-4runner-trailhunter-109-67f948c0f2adf.jpg_xibh3s.jpg",
+                title: "Toyota 4Runner Trailhunter",
+                description: "SUV todo terreno con capacidades off-road excepcionales"
+            },
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765035343/330px-2021_Toyota_Land_Cruiser_300_3.4_ZX__28Colombia_29_front_view_04_lkqoe1.png",
+                title: "Toyota Land Cruiser 300",
+                description: "La leyenda del off-road renovada con tecnología de punta"
+            },
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765035396/image00011-1024x768_pzrlob.jpg",
+                title: "Mercedes-Benz G-Class",
+                description: "Icono del lujo off-road con diseño inconfundible"
+            },
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765035448/header_fll2wf.jpg",
+                title: "Mazda MX-5 Miata",
+                description: "Deportivo descapotable con una conexión única con la carretera"
+            },
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765035487/2022-porsche-911-turbo-s-coupe_vcessp.jpg",
+                title: "Porsche 911 Turbo S",
+                description: "La combinación perfecta entre lujo, confort y alto rendimiento"
+            },
+            {
+                url: "https://res.cloudinary.com/dyekkeijr/image/upload/v1765035721/2026-aston-martin-vanquish-volante-1920x800_htci61.jpg",
+                title: "Aston Martin Vanquish",
+                description: "Elegancia británica y potencia excepcional en un gran turismo"
+            }
+        ];
+
+        // Inicialización del carrusel
+        let currentSlide = 0;
+        const carousel = document.getElementById('carousel');
+        const carouselNav = document.getElementById('carouselNav');
+
+        // Crear elementos del carrusel
+        function initCarousel() {
+            // Crear slides
+            carouselImages.forEach((image, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-item';
+                slide.style.backgroundImage = `url('${image.url}')`;
+                
+                const caption = document.createElement('div');
+                caption.className = 'carousel-caption';
+                caption.innerHTML = `
+                    <h3>${image.title}</h3>
+                    <p>${image.description}</p>
+                `;
+                
+                slide.appendChild(caption);
+                carousel.appendChild(slide);
+                
+                // Crear puntos de navegación
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot';
+                if (index === 0) dot.classList.add('active');
+                dot.dataset.index = index;
+                dot.addEventListener('click', () => goToSlide(index));
+                carouselNav.appendChild(dot);
+            });
+            
+            updateCarousel();
+        }
+
+        // Actualizar carrusel
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Actualizar puntos activos
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Navegar a un slide específico
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Navegación anterior/siguiente
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentSlide = (currentSlide === 0) ? carouselImages.length - 1 : currentSlide - 1;
+            updateCarousel();
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentSlide = (currentSlide === carouselImages.length - 1) ? 0 : currentSlide + 1;
+            updateCarousel();
+        });
+
+        // Autoavance del carrusel
+        let carouselInterval = setInterval(() => {
+            currentSlide = (currentSlide === carouselImages.length - 1) ? 0 : currentSlide + 1;
+            updateCarousel();
+        }, 5000);
+
+        // Pausar autoavance al interactuar
+        carousel.addEventListener('mouseenter', () => clearInterval(carouselInterval));
+        carousel.addEventListener('mouseleave', () => {
+            carouselInterval = setInterval(() => {
+                currentSlide = (currentSlide === carouselImages.length - 1) ? 0 : currentSlide + 1;
+                updateCarousel();
+            }, 5000);
+        });
+
+        // Calculadora de pedidos
+        function updateCalculator() {
+            const downPayment = parseInt(document.getElementById('downPayment').value);
+            const financingMonths = parseInt(document.getElementById('financingMonths').value);
+            
+            // Mostrar valor del pago inicial
+            document.getElementById('downPaymentValue').textContent = downPayment.toLocaleString();
+            
+            // Calcular pago mensual (lógica simplificada)
+            // Suponemos un precio base de vehículo según la marca
+            const carBrand = document.getElementById('carBrand').value;
+            let basePrice;
+            
+            switch(carBrand) {
+                case 'toyota': basePrice = 75000; break;
+                case 'mercedes': basePrice = 130000; break;
+                case 'porsche': basePrice = 220000; break;
+                case 'mazda': basePrice = 35000; break;
+                case 'ferrari': basePrice = 250000; break;
+                case 'astonmartin': basePrice = 300000; break;
+                default: basePrice = 100000;
+            }
+            
+            // Calcular financiamiento (interés simple del 5% anual)
+            const loanAmount = basePrice - downPayment;
+            const annualInterest = 0.05;
+            const monthlyInterest = annualInterest / 12;
+            const monthlyPayment = loanAmount * monthlyInterest / (1 - Math.pow(1 + monthlyInterest, -financingMonths));
+            
+            // Mostrar resultado
+            document.getElementById('monthlyPayment').textContent = `$${Math.round(monthlyPayment).toLocaleString()}`;
+        }
+
+        // Event listeners para la calculadora
+        document.getElementById('downPayment').addEventListener('input', updateCalculator);
+        document.getElementById('financingMonths').addEventListener('change', updateCalculator);
+        document.getElementById('carBrand').addEventListener('change', updateCalculator);
+        document.getElementById('carType').addEventListener('change', updateCalculator);
+
+        // Contador de caracteres para el formulario
+        const messageTextarea = document.getElementById('clientMessage');
+        const charCount = document.getElementById('charCount');
+        
+        messageTextarea.addEventListener('input', () => {
+            const length = messageTextarea.value.length;
+            charCount.textContent = `${length}/200`;
+            
+            if (length > 180) {
+                charCount.classList.add('warning');
+            } else {
+                charCount.classList.remove('warning');
+            }
+        });
+
+        // Envío del formulario
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validación básica
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientCountry = document.getElementById('clientCountry').value;
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const clientMessage = document.getElementById('clientMessage').value.trim();
+            
+            if (!clientName || !clientCountry || !clientPhone || !clientMessage) {
+                alert('Por favor, complete todos los campos obligatorios (*)');
+                return;
+            }
+            
+            // Aquí normalmente se enviaría el formulario al servidor
+            // Usando los datos de correo proporcionados
+            // Por ahora, mostramos un mensaje de éxito
+            alert('¡Gracias por su solicitud! Nos contactaremos con usted en menos de 24 horas.');
+            this.reset();
+            charCount.textContent = '0/200';
+            charCount.classList.remove('warning');
+        });
+
+        // Menú móvil
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        // Inicializar cuando se carga la página
+        window.addEventListener('DOMContentLoaded', () => {
+            initCarousel();
+            updateCalculator();
+            
+            // Suavizar scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
